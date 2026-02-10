@@ -93,10 +93,11 @@
               </button>
             </div>
             <div class="demo">
-              <form>
+              <form data-special-form>
                 <input placeholder="Full name (required)">
                 <input placeholder="Email (required)">
                 <button type="button">Submit</button>
+                <div class="form-errors"></div>
               </form>
             </div>
           </article>
@@ -109,10 +110,15 @@
               </button>
             </div>
             <div class="demo">
-              <div class="fake-tabs">
-                <div class="tab">Overview</div>
-                <div class="tab">Details</div>
-                <div class="tab">History</div>
+              <div class="fake-tabs" data-fake-tabs>
+                <div class="tab is-active" data-tab="overview">Overview</div>
+                <div class="tab" data-tab="details">Details</div>
+                <div class="tab" data-tab="history">History</div>
+              </div>
+              <div class="tab-panels">
+                <div class="panel is-active" data-panel="overview">Overview content.</div>
+                <div class="panel" data-panel="details">Details content.</div>
+                <div class="panel" data-panel="history">History content.</div>
               </div>
             </div>
           </article>
@@ -125,8 +131,128 @@
               </button>
             </div>
             <div class="demo">
-              <div class="fake-slider">
+              <div class="fake-slider" data-fake-slider>
                 <div class="fake-thumb"></div>
+              </div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Custom Dropdown</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Dropdown uses divs with no listbox roles or keyboard support.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <div class="fake-combobox" data-combobox>
+                <div class="combo-trigger">Choose team</div>
+                <div class="combo-list">
+                  <div class="combo-option">Design</div>
+                  <div class="combo-option">Engineering</div>
+                  <div class="combo-option">Support</div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Custom Date Picker</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Calendar grid is non-semantic and cannot be navigated with a keyboard.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <div class="fake-datepicker" data-datepicker>
+                <input placeholder="Pick a date" readonly>
+                <div class="calendar-grid">
+                  <div class="date-cell">12</div>
+                  <div class="date-cell">13</div>
+                  <div class="date-cell">14</div>
+                  <div class="date-cell">15</div>
+                  <div class="date-cell">16</div>
+                  <div class="date-cell">17</div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Modal Without Focus Management</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Modal opens without focus trapping or return focus on close.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <button type="button" data-open-modal>Open modal</button>
+              <div class="modal-backdrop" data-modal hidden>
+                <div class="modal">
+                  <h4>Unsafe Modal</h4>
+                  <p>Focus is not trapped in this dialog.</p>
+                  <button type="button" data-close-modal>Close</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Toast Without Announcement</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Toast appears visually with no aria-live announcement.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <button type="button" data-toast-btn>Trigger toast</button>
+              <div class="toast" data-toast hidden>Saved successfully.</div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Drag-and-Drop List</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Items can only be reordered with drag-and-drop, no keyboard alternative.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <div class="drag-list" data-drag-list>
+                <div class="drag-item" draggable="true">Task A</div>
+                <div class="drag-item" draggable="true">Task B</div>
+                <div class="drag-item" draggable="true">Task C</div>
+              </div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Infinite Scroll</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">New content loads on scroll with no load-more control or announcement.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <div class="infinite-list" data-infinite>
+                <div class="list-item">Item 1</div>
+                <div class="list-item">Item 2</div>
+                <div class="list-item">Item 3</div>
+              </div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Custom Toggle</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Toggle is a visual switch with no accessible name or state.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <div class="toggle-row">
+                <div class="fake-toggle" data-fake-toggle></div>
+                <span>Notifications</span>
               </div>
             </div>
           </article>

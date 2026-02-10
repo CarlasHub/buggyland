@@ -295,10 +295,10 @@ body.show-special .special-section {
   display: block;
 }
 
-body.show-special .hero,
-body.show-special .section-header,
-body.show-special #bug-grid,
-body.show-special .page-footer {
+body.show-special .main > .hero,
+body.show-special .main > .section-header,
+body.show-special .main > #bug-grid,
+body.show-special .main > .page-footer {
   display: none;
 }
 
