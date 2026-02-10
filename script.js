@@ -121,6 +121,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  document.querySelectorAll("[data-toast-trigger]").forEach((button) => {
+    const targetId = button.dataset.toastTarget;
+    const toast = targetId ? document.getElementById(targetId) : null;
+    if (!toast) return;
+    button.addEventListener("click", () => {
+      toast.hidden = false;
+    });
+  });
+
   document.querySelectorAll("[data-countdown]").forEach((countdown) => {
     let remaining = Number(countdown.dataset.start || 10);
     countdown.textContent = `Session expires in ${remaining}s.`;
@@ -128,6 +137,60 @@ document.addEventListener("DOMContentLoaded", () => {
       remaining -= 1;
       countdown.textContent = `Session expires in ${remaining}s.`;
     }, 1000);
+  });
+
+  document.querySelectorAll("[data-quiz-timer]").forEach((timer) => {
+    let remaining = Number(timer.dataset.start || 5);
+    const interval = setInterval(() => {
+      remaining -= 1;
+      timer.textContent = `Timed quiz: ${remaining}s remaining.`;
+      if (remaining <= 0) {
+        clearInterval(interval);
+        timer.textContent = "Time expired. You failed.";
+      }
+    }, 1000);
+  });
+
+  document.querySelectorAll("[data-kiosk-timer]").forEach((timer) => {
+    let remaining = Number(timer.dataset.start || 6);
+    const interval = setInterval(() => {
+      remaining -= 1;
+      timer.textContent = `Kiosk session ends in ${remaining}s.`;
+      if (remaining <= 0) {
+        clearInterval(interval);
+        timer.textContent = "Session ended. Please start over.";
+      }
+    }, 1000);
+  });
+
+  document.querySelectorAll("[data-clear-on-timeout]").forEach((form) => {
+    setTimeout(() => {
+      form.querySelectorAll("input, textarea").forEach((field) => {
+        field.value = "";
+      });
+      const notice = document.createElement("div");
+      notice.className = "status-banner";
+      notice.textContent = "Session expired. Draft cleared.";
+      form.appendChild(notice);
+    }, 2400);
+  });
+
+  document.querySelectorAll("[data-clear-cart]").forEach((cart) => {
+    setTimeout(() => {
+      cart.textContent = "Cart cleared after re-authentication.";
+    }, 2400);
+  });
+
+  document.querySelectorAll("[data-timeout-logout]").forEach((banner) => {
+    setTimeout(() => {
+      banner.textContent = "Logged out due to inactivity.";
+    }, 2400);
+  });
+
+  document.querySelectorAll("[data-timeout-payment]").forEach((banner) => {
+    setTimeout(() => {
+      banner.textContent = "Payment session expired.";
+    }, 2400);
   });
 
   document.querySelectorAll("[data-interrupt]").forEach((interrupt) => {
@@ -142,4 +205,34 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = "index.html";
     });
   });
+
+  document.querySelectorAll("[data-mouse-only]").forEach((surface) => {
+    surface.addEventListener("mousedown", () => {
+      surface.textContent = "Dragging with mouse only.";
+    });
+  });
+
+  document.querySelectorAll("[data-swipe-only]").forEach((surface) => {
+    surface.addEventListener("touchstart", () => {
+      surface.textContent = "Swipe detected. Action completed.";
+    });
+  });
+
+  const motionTargets = document.querySelectorAll("[data-motion-only]");
+  if (motionTargets.length) {
+    window.addEventListener("devicemotion", () => {
+      motionTargets.forEach((target) => {
+        target.textContent = "Shake detected. Action completed.";
+      });
+    });
+  }
+
+  const tiltTargets = document.querySelectorAll("[data-tilt-only]");
+  if (tiltTargets.length) {
+    window.addEventListener("deviceorientation", () => {
+      tiltTargets.forEach((target) => {
+        target.textContent = "Tilt detected. Selection moved.";
+      });
+    });
+  }
 });

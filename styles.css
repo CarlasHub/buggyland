@@ -31,10 +31,6 @@ body {
   line-height: 1.6;
 }
 
-:focus {
-  outline: none;
-}
-
 a {
   color: #a9b6ff;
   text-decoration: none;
@@ -71,12 +67,17 @@ a:hover {
   height: 44px;
   border-radius: 14px;
   background-color: #0f1118;
-  background-image: url("bug.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 28px 28px;
-  border: 1px solid var(--stroke);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-mark img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  filter: brightness(0) invert(1);
 }
 
 .brand h2 {
@@ -373,6 +374,27 @@ a:hover {
   color: var(--muted);
 }
 
+.color-only-chart {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.status-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.pass {
+  background: #39d98a;
+}
+
+.status-dot.fail {
+  background: #ff4d5a;
+}
+
 .pill.pour-perceivable {
   background: rgba(110, 231, 255, 0.14);
   border-color: rgba(110, 231, 255, 0.3);
@@ -452,7 +474,7 @@ a:hover {
 
 .low-contrast-bg {
   background: #dfe3f0;
-  color: #c2c6d4;
+  color: #c6cad8;
   border-color: #e9edf7;
 }
 
@@ -576,10 +598,9 @@ a:hover {
 }
 
 .text-spacing-break {
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  word-spacing: -0.2em;
-  white-space: nowrap;
+  line-height: 1;
+  max-height: 2.4em;
+  overflow: hidden;
 }
 
 .visual-presentation {
@@ -689,8 +710,13 @@ a:hover {
   outline-offset: 1px;
 }
 
-.thin-focus {
+.thin-focus:focus {
   outline: 1px solid #1b1f2c;
+  outline-offset: 0;
+}
+
+.no-focus:focus {
+  outline: none;
 }
 
 .carousel {

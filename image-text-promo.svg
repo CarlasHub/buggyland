@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280">
+  <rect width="600" height="280" fill="#2a0f1f" />
+  <rect x="30" y="30" width="540" height="220" rx="20" fill="#3a162a" stroke="#6a2a4a" stroke-width="4" />
+  <text x="300" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#ffe7f0">SUBSCRIBE NOW</text>
+  <text x="300" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#ffb3c9">No text alternative</text>
+</svg>

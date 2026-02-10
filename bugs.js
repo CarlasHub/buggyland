@@ -11,7 +11,7 @@ const BUGS = [
   // Perceivable A + AA
   b("1.1.1", "Non-text Content", "A", "Perceivable", [
     issue(
-      "Product hero image is missing alt text, so the filename is announced.",
+      "Informative hero image contains key product info but has no alt text.",
       `<img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=600&q=80">`
     ),
     issue(
@@ -25,8 +25,8 @@ const BUGS = [
       `<audio controls muted src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>`
     ),
     issue(
-      "Important updates are shared via audio only with no text recap.",
-      `<div class="status-banner">Daily briefing audio plays with no transcript.</div>`
+      "Briefing audio is provided with no transcript or summary.",
+      `<audio controls muted src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"></audio>`
     ),
   ]),
   b("1.2.2", "Captions (Prerecorded)", "A", "Perceivable", [
@@ -45,18 +45,18 @@ const BUGS = [
       `<video autoplay loop muted src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"></video>`
     ),
     issue(
-      "Silent motion graphic has no text alternative describing the visuals.",
-      `<div class="status-banner">Animated infographic with no description.</div>`
+      "Animated graphic has no text alternative describing the visuals.",
+      `<video autoplay loop muted src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"></video>`
     ),
   ]),
   b("1.2.4", "Captions (Live)", "AA", "Perceivable", [
     issue(
       "Live stream provides no real-time captions.",
-      `<div class="status-banner">Live event is streaming with captions disabled.</div>`
+      `<video controls muted aria-label="Live stream player (no captions)" src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>`
     ),
     issue(
       "Webinar player lacks any live captioning controls.",
-      `<div class="status-banner">Live webinar in progress. CC not available.</div>`
+      `<video controls muted aria-label="Live webinar player (captions unavailable)" src="https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"></video>`
     ),
   ]),
   b("1.2.5", "Audio Description (Prerecorded)", "AA", "Perceivable", [
@@ -66,7 +66,7 @@ const BUGS = [
     ),
     issue(
       "Training video references on-screen charts without narration.",
-      `<div class="status-banner">Chart walkthrough plays without audio description.</div>`
+      `<video autoplay loop muted src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"></video>`
     ),
   ]),
   b("1.3.1", "Info and Relationships", "A", "Perceivable", [
@@ -122,20 +122,20 @@ const BUGS = [
   b("1.4.1", "Use of Color", "A", "Perceivable", [
     issue(
       "Required fields are indicated only by a red border.",
-      `<div><input style="border: 2px solid red" placeholder="Full name (required)"><input placeholder="Nickname (optional)"></div>`
+      `<div><input style="border: 2px solid red" placeholder="Full name"><input placeholder="Nickname"></div>`
     ),
     issue(
       "Chart relies only on color to show pass or fail status.",
-      `<div><span style="color:#39d98a;">Green</span> = pass, <span style="color:#ff4d5a;">Red</span> = fail</div>`
+      `<div class="color-only-chart"><span class="status-dot pass"></span><span class="status-dot fail"></span></div>`
     ),
   ]),
   b("1.4.2", "Audio Control", "A", "Perceivable", [
     issue(
-      "Audio starts automatically with no pause or stop control.",
+      "Autoplaying audio runs longer than 3 seconds with no pause or stop control.",
       `<audio autoplay loop muted src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>`
     ),
     issue(
-      "Background music plays on load and cannot be muted.",
+      "Background audio autoplays with no control to stop or mute it.",
       `<audio autoplay loop muted src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>`
     ),
   ]),
@@ -162,11 +162,11 @@ const BUGS = [
   b("1.4.5", "Images of Text", "AA", "Perceivable", [
     issue(
       "Important message is only provided as an image of text.",
-      `<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="">`
+      `<img src="image-text-offer.svg" alt="Limited offer. Launch week only.">`
     ),
     issue(
       "Promotional headline is baked into an image instead of real text.",
-      `<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=80" alt="">`
+      `<img src="image-text-promo.svg" alt="Subscribe now. No text alternative.">`
     ),
   ]),
   b("1.4.10", "Reflow", "AA", "Perceivable", [
@@ -182,7 +182,7 @@ const BUGS = [
   b("1.4.11", "Non-text Contrast", "AA", "Perceivable", [
     issue(
       "Input borders are too faint to perceive against the background.",
-      `<input style="border: 1px solid #cdd3e6; background: #e9ecf7; color: #6b7280;" placeholder="Low contrast border">`
+      `<input style="border: 1px solid #d7dbea; background: #e9ecf7; color: #6b7280;" placeholder="Low contrast border">`
     ),
     issue(
       "Toggle control uses subtle colors that are hard to distinguish.",
@@ -191,12 +191,12 @@ const BUGS = [
   ]),
   b("1.4.12", "Text Spacing", "AA", "Perceivable", [
     issue(
-      "Text breaks when spacing is increased.",
-      `<div class="text-spacing-break">This paragraph is intentionally cramped and will not reflow.</div>`
+      "Fixed container height causes clipping when line or word spacing is increased.",
+      `<div class="text-spacing-break">Increase spacing on this sentence and the last words disappear.</div>`
     ),
     issue(
-      "Line height is too tight, causing overlapping characters.",
-      `<div style="line-height:0.9;">Overlapping text when spacing is adjusted.</div>`
+      "Line height is locked in pixels, so increased spacing overlaps and clips text.",
+      `<div style="line-height:16px;height:32px;overflow:hidden;">This paragraph clips when spacing is increased.</div>`
     ),
   ]),
   b("1.4.13", "Content on Hover or Focus", "AA", "Perceivable", [
@@ -314,11 +314,11 @@ const BUGS = [
   b("2.4.5", "Multiple Ways", "AA", "Operable", [
     issue(
       "Only one way is provided to find content.",
-      `<div class="status-banner">Only the top navigation leads to reports.</div>`
+      `<nav aria-label="Primary"><a href="#">Reports</a> <a href="#">Billing</a> <a href="#">Settings</a></nav>`
     ),
     issue(
       "No search or sitemap exists to locate content.",
-      `<div class="status-banner">Search is disabled for this site.</div>`
+      `<div><input aria-label="Search" placeholder="Search (disabled)" disabled><div class="status-banner">No sitemap available.</div></div>`
     ),
   ]),
   b("2.4.6", "Headings and Labels", "AA", "Operable", [
@@ -333,8 +333,8 @@ const BUGS = [
   ]),
   b("2.4.7", "Focus Visible", "AA", "Operable", [
     issue(
-      "Focus indicator is removed site-wide.",
-      `<button>Tab to this button</button>`
+      "Focus indicator is removed on this control.",
+      `<button class="no-focus">Tab to this button</button>`
     ),
     issue(
       "Focus indicator is too faint to notice.",
@@ -384,21 +384,21 @@ const BUGS = [
   b("2.5.4", "Motion Actuation", "A", "Operable", [
     issue(
       "Feature requires device motion with no alternative.",
-      `<div class="status-banner">Shake your device to undo.</div>`
+      `<div data-motion-only class="status-banner">Shake your device to undo.</div>`
     ),
     issue(
       "Tilt controls are the only way to navigate.",
-      `<div class="status-banner">Tilt device to move selection.</div>`
+      `<div data-tilt-only class="status-banner">Tilt device to move selection.</div>`
     ),
   ]),
   b("2.5.7", "Dragging Movements", "AA", "Operable", [
     issue(
       "Items can only be reordered by dragging.",
-      `<div><div class="status-banner">Drag Task A</div><div class="status-banner">Drag Task B</div></div>`
+      `<div><div class="status-banner" draggable="true">Drag Task A</div><div class="status-banner" draggable="true">Drag Task B</div></div>`
     ),
     issue(
       "List items require drag and drop with no buttons.",
-      `<div><div class="status-banner">Drag File 1</div><div class="status-banner">Drag File 2</div></div>`
+      `<div><div class="status-banner" draggable="true">Drag File 1</div><div class="status-banner" draggable="true">Drag File 2</div></div>`
     ),
   ]),
   b("2.5.8", "Target Size (Minimum)", "AA", "Operable", [
@@ -420,7 +420,7 @@ const BUGS = [
     ),
     issue(
       "Page language is set incorrectly for the content.",
-      `<div class="status-banner">Content is Spanish but lang is English.</div>`
+      `<p lang="en">Hola, este contenido está en español.</p>`
     ),
   ]),
   b("3.1.2", "Language of Parts", "AA", "Understandable", [
@@ -456,11 +456,11 @@ const BUGS = [
   b("3.2.3", "Consistent Navigation", "AA", "Understandable", [
     issue(
       "Navigation order changes between pages.",
-      `<div class="status-banner">Menu order differs from the home page.</div>`
+      `<div><nav aria-label="Page A"><a href="#">Home</a> <a href="#">Reports</a> <a href="#">Support</a></nav><nav aria-label="Page B"><a href="#">Support</a> <a href="#">Home</a> <a href="#">Reports</a></nav></div>`
     ),
     issue(
       "Navigation labels are different across similar pages.",
-      `<div class="status-banner">Support is called Help in another section.</div>`
+      `<div><nav aria-label="Page A"><a href="#">Support</a></nav><nav aria-label="Page B"><a href="#">Help</a></nav></div>`
     ),
   ]),
   b("3.2.4", "Consistent Identification", "AA", "Understandable", [
@@ -476,11 +476,11 @@ const BUGS = [
   b("3.2.6", "Consistent Help", "A", "Understandable", [
     issue(
       "Help link appears in one flow but not in similar screens.",
-      `<button>Help</button>`
+      `<div><div class="status-banner">Checkout step 1 <a href="#">Help</a></div><div class="status-banner">Checkout step 2</div></div>`
     ),
     issue(
       "Contact support is missing on related forms.",
-      `<div class="status-banner">No help link on this form.</div>`
+      `<div><div class="status-banner">Profile form <a href="#">Contact support</a></div><div class="status-banner">Billing form</div></div>`
     ),
   ]),
   b("3.3.1", "Error Identification", "A", "Understandable", [
@@ -562,7 +562,7 @@ const BUGS = [
     ),
     issue(
       "Toast message appears visually with no programmatic announcement.",
-      `<div class="status-banner">Saved successfully.</div>`
+      `<button data-toast-trigger data-toast-target="toast-1">Save changes</button><div id="toast-1" class="status-banner" hidden>Saved successfully.</div>`
     ),
   ]),
 
@@ -574,7 +574,7 @@ const BUGS = [
     ),
     issue(
       "Town hall recording has no sign-language inset.",
-      `<div class="status-banner">No sign-language interpreter video provided.</div>`
+      `<video autoplay loop muted src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"></video>`
     ),
   ]),
   b("1.2.7", "Extended Audio Description", "AAA", "Perceivable", [
@@ -584,27 +584,27 @@ const BUGS = [
     ),
     issue(
       "Documentary requires extended description but none is available.",
-      `<div class="status-banner">Extended audio description track missing.</div>`
+      `<video autoplay loop muted src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"></video>`
     ),
   ]),
   b("1.2.8", "Media Alternative (Prerecorded)", "AAA", "Perceivable", [
     issue(
       "Full text alternative for video is missing.",
-      `<div class="status-banner">No transcript provided for the media.</div>`
+      `<video controls muted src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"></video>`
     ),
     issue(
       "Only a short summary is provided instead of full text alternative.",
-      `<div class="status-banner">Summary only. Full transcript unavailable.</div>`
+      `<div class="status-banner">Summary: Highlights from the keynote.</div><video controls muted src="https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"></video>`
     ),
   ]),
   b("1.2.9", "Audio-only (Live)", "AAA", "Perceivable", [
     issue(
       "Live audio stream has no text alternative.",
-      `<div class="status-banner">Live audio broadcast is running without captions.</div>`
+      `<audio controls muted aria-label="Live audio stream (no text alternative)" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"></audio>`
     ),
     issue(
       "Live conference call lacks real-time text updates.",
-      `<div class="status-banner">Live call audio only. No text feed.</div>`
+      `<audio controls muted aria-label="Live call audio (no text updates)" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3"></audio>`
     ),
   ]),
   b("1.3.6", "Identify Purpose", "AAA", "Perceivable", [
@@ -627,16 +627,6 @@ const BUGS = [
       `<div style="color:#616779;">Muted label with insufficient contrast.</div>`
     ),
   ]),
-  b("1.4.7", "Low or No Background Audio", "AAA", "Perceivable", [
-    issue(
-      "Audio track includes loud background noise with no alternative.",
-      `<audio controls muted src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>`
-    ),
-    issue(
-      "Speech is buried under music with no clean track option.",
-      `<audio controls muted src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio>`
-    ),
-  ]),
   b("1.4.8", "Visual Presentation", "AAA", "Perceivable", [
     issue(
       "User cannot adjust line length, spacing, or alignment.",
@@ -650,11 +640,11 @@ const BUGS = [
   b("1.4.9", "Images of Text (No Exception)", "AAA", "Perceivable", [
     issue(
       "Text is baked into imagery even when avoidable.",
-      `<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="">`
+      `<img src="image-text-offer.svg" alt="Limited offer. Launch week only.">`
     ),
     issue(
       "Call-to-action copy is embedded in a banner image.",
-      `<img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=600&q=80" alt="">`
+      `<img src="image-text-promo.svg" alt="Subscribe now. No text alternative.">`
     ),
   ]),
 
@@ -662,21 +652,21 @@ const BUGS = [
   b("2.1.3", "Keyboard (No Exception)", "AAA", "Operable", [
     issue(
       "Map can only be panned with a mouse drag.",
-      `<div class="status-banner">Drag-only map with no keyboard alternative.</div>`
+      `<div data-mouse-only class="status-banner">Drag-only map with no keyboard alternative.</div>`
     ),
     issue(
       "Signature pad requires a mouse or touch with no keyboard input.",
-      `<div class="status-banner">Sign with your finger or mouse only.</div>`
+      `<div data-mouse-only class="status-banner">Sign with your finger or mouse only.</div>`
     ),
   ]),
   b("2.2.3", "No Timing", "AAA", "Operable", [
     issue(
       "Timed quiz cannot be turned off.",
-      `<div class="status-banner">Answer within 5 seconds or fail.</div>`
+      `<div data-quiz-timer data-start="5" class="status-banner">Timed quiz: answer within 5 seconds.</div>`
     ),
     issue(
       "Timed kiosk session forces logout with no override.",
-      `<div class="status-banner">Session auto-ends in 30 seconds.</div>`
+      `<div data-kiosk-timer data-start="6" class="status-banner">Kiosk session ends in 6 seconds.</div>`
     ),
   ]),
   b("2.2.4", "Interruptions", "AAA", "Operable", [
@@ -692,21 +682,21 @@ const BUGS = [
   b("2.2.5", "Re-authenticating", "AAA", "Operable", [
     issue(
       "Re-authentication loses user data and progress.",
-      `<div class="status-banner">Session expired. Draft content has been cleared.</div>`
+      `<form data-clear-on-timeout><input placeholder="Draft title"><textarea placeholder="Draft notes"></textarea></form>`
     ),
     issue(
       "Re-login clears the shopping cart with no recovery.",
-      `<div class="status-banner">Re-authentication cleared your cart.</div>`
+      `<div data-clear-cart class="status-banner">Cart: 3 items</div>`
     ),
   ]),
   b("2.2.6", "Timeouts", "AAA", "Operable", [
     issue(
       "Users are logged out after inactivity without warning.",
-      `<div class="status-banner">Auto-logout in 60 seconds with no prompt.</div>`
+      `<div data-timeout-logout class="status-banner">Session active.</div>`
     ),
     issue(
       "Payment session expires without notice.",
-      `<div class="status-banner">Payment session expired without warning.</div>`
+      `<div data-timeout-payment class="status-banner">Payment session active.</div>`
     ),
   ]),
   b("2.3.2", "Three Flashes", "AAA", "Operable", [
@@ -732,11 +722,11 @@ const BUGS = [
   b("2.4.8", "Location", "AAA", "Operable", [
     issue(
       "Users cannot locate themselves within the site hierarchy.",
-      `<div class="status-banner">No breadcrumbs or location indicators.</div>`
+      `<div><div class="status-banner">Current page: Reports (not indicated below).</div><nav aria-label="Site"><a href="#">Home</a> <a href="#">Reports</a> <a href="#">Settings</a></nav></div>`
     ),
     issue(
       "Navigation does not indicate the current section.",
-      `<div class="status-banner">No active state for the current page.</div>`
+      `<nav aria-label="Primary"><a href="#">Overview</a> <a href="#">Invoices</a> <a href="#">Team</a></nav>`
     ),
   ]),
   b("2.4.9", "Link Purpose (Link Only)", "AAA", "Operable", [
@@ -752,11 +742,11 @@ const BUGS = [
   b("2.4.10", "Section Headings", "AAA", "Operable", [
     issue(
       "Large content blocks lack section headings.",
-      `<div class="status-banner">This long area has no heading structure.</div>`
+      `<div><p>This is a long uninterrupted block of content with multiple topics mixed together. There are no headings to help users scan or navigate the sections.</p><p>The second paragraph continues without any structural heading to separate ideas.</p></div>`
     ),
     issue(
       "Form sections are not grouped with headings.",
-      `<div class="status-banner">Billing and shipping are not separated by headings.</div>`
+      `<form><div>Billing name <input placeholder="Name"></div><div>Shipping address <input placeholder="Address"></div></form>`
     ),
   ]),
   b("2.4.12", "Focus Not Obscured (Enhanced)", "AAA", "Operable", [
@@ -792,11 +782,11 @@ const BUGS = [
   b("2.5.6", "Concurrent Input Mechanisms", "AAA", "Operable", [
     issue(
       "Interaction works only with a mouse, not with touch or keyboard.",
-      `<div class="status-banner">Mouse-only drag surface.</div>`
+      `<div data-mouse-only class="status-banner">Mouse-only drag surface.</div>`
     ),
     issue(
       "Touch-only swipe actions cannot be performed by keyboard.",
-      `<div class="status-banner">Swipe right to accept. No keyboard control.</div>`
+      `<div data-swipe-only class="status-banner">Swipe right to accept. No keyboard control.</div>`
     ),
   ]),
 
