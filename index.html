@@ -40,6 +40,7 @@
         <div class="nav-title">Meta</div>
         <a class="nav-link" href="#about"><span>i</span> About</a>
         <a class="nav-link" href="#how"><span>?</span> How to Use</a>
+        <a class="nav-link" href="#special"><span>*</span> Special Cases</a>
       </div>
     </aside>
 
@@ -75,6 +76,60 @@
             <strong>Format</strong>
             <span>Bug summary + broken UI</span>
           </div>
+        </div>
+      </section>
+
+      <section class="special-section" id="special">
+        <div class="section-header">
+          <h2>Special Cases</h2>
+        </div>
+        <div class="special-grid">
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Complex Form Validation</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Required fields rely on placeholder text only, and errors appear without programmatic labels or summaries.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <form>
+                <input placeholder="Full name (required)">
+                <input placeholder="Email (required)">
+                <button type="button">Submit</button>
+              </form>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Custom Widget Tabs</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Divs are used as tabs with no roles, states, or keyboard interaction support.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <div class="fake-tabs">
+                <div class="tab">Overview</div>
+                <div class="tab">Details</div>
+                <div class="tab">History</div>
+              </div>
+            </div>
+          </article>
+          <article class="special-card">
+            <div class="special-head">
+              <h3>Custom Slider Control</h3>
+              <button class="info-icon" type="button" aria-label="Why this fails">
+                i
+                <span class="tooltip">Slider is a visual-only control with no role, value, or keyboard input.</span>
+              </button>
+            </div>
+            <div class="demo">
+              <div class="fake-slider">
+                <div class="fake-thumb"></div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 

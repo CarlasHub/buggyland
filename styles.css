@@ -286,6 +286,108 @@ a:hover {
   gap: 24px;
 }
 
+.special-section {
+  margin-top: 22px;
+}
+
+.special-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.special-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+}
+
+.special-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.special-card h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.info-icon {
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  position: relative;
+  cursor: default;
+}
+
+.info-icon .tooltip {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  min-width: 220px;
+  background: #0a0f1f;
+  border: 1px solid var(--stroke);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  display: none;
+  z-index: 5;
+  text-align: left;
+}
+
+.info-icon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.info-icon:hover .tooltip,
+.info-icon:focus .tooltip,
+.info-icon:focus-visible .tooltip {
+  display: block;
+}
+
+.fake-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.fake-tabs .tab {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--stroke);
+}
+
+.fake-slider {
+  height: 10px;
+  border-radius: 999px;
+  background: #2f3f77;
+  position: relative;
+}
+
+.fake-thumb {
+  position: absolute;
+  top: -6px;
+  left: 40%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff7b54;
+}
+
 .page-footer {
   margin-top: 32px;
   padding: 18px 0 6px;
