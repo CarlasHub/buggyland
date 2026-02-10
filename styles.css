@@ -288,6 +288,11 @@ a:hover {
 
 .special-section {
   margin-top: 22px;
+  display: none;
+}
+
+.special-section:target {
+  display: block;
 }
 
 .special-grid {
