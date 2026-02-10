@@ -67,6 +67,12 @@ totalTargets.forEach((target) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  const syncSpecialTab = () => {
+    document.body.classList.toggle("show-special", window.location.hash === "#special");
+  };
+  syncSpecialTab();
+  window.addEventListener("hashchange", syncSpecialTab);
+
   document.querySelectorAll("[data-trap]").forEach((trap) => {
     trap.addEventListener("keydown", (event) => {
       if (event.key === "Tab") {
@@ -216,6 +222,143 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-swipe-only]").forEach((surface) => {
     surface.addEventListener("touchstart", () => {
       surface.textContent = "Swipe detected. Action completed.";
+    });
+  });
+
+  document.querySelectorAll("[data-special-form]").forEach((form) => {
+    const button = form.querySelector("button");
+    const errors = form.querySelector(".form-errors");
+    if (!button || !errors) return;
+    button.addEventListener("click", () => {
+      errors.textContent = "Please fill out the required fields.";
+    });
+  });
+
+  document.querySelectorAll("[data-fake-tabs]").forEach((tabs) => {
+    const panels = tabs.parentElement?.querySelectorAll(".panel");
+    tabs.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        tabs.querySelectorAll(".tab").forEach((el) => el.classList.remove("is-active"));
+        tab.classList.add("is-active");
+        panels?.forEach((panel) => {
+          panel.classList.toggle("is-active", panel.dataset.panel === target);
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-fake-slider]").forEach((slider) => {
+    const thumb = slider.querySelector(".fake-thumb");
+    if (!thumb) return;
+    let dragging = false;
+    const moveThumb = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      const x = Math.min(Math.max(clientX - rect.left, 0), rect.width);
+      thumb.style.left = `${(x / rect.width) * 100}%`;
+    };
+    thumb.addEventListener("mousedown", (event) => {
+      dragging = true;
+      thumb.style.cursor = "grabbing";
+      moveThumb(event.clientX);
+    });
+    window.addEventListener("mousemove", (event) => {
+      if (!dragging) return;
+      moveThumb(event.clientX);
+    });
+    window.addEventListener("mouseup", () => {
+      dragging = false;
+      thumb.style.cursor = "grab";
+    });
+  });
+
+  document.querySelectorAll("[data-combobox]").forEach((combo) => {
+    const trigger = combo.querySelector(".combo-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      combo.classList.toggle("open");
+    });
+    combo.querySelectorAll(".combo-option").forEach((option) => {
+      option.addEventListener("click", () => {
+        trigger.textContent = option.textContent || "Selected";
+        combo.classList.remove("open");
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-datepicker]").forEach((picker) => {
+    const input = picker.querySelector("input");
+    picker.querySelectorAll(".date-cell").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        if (input) {
+          input.value = `2026-02-${cell.textContent}`;
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-open-modal]").forEach((button) => {
+    const wrapper = button.parentElement?.querySelector("[data-modal]");
+    if (!wrapper) return;
+    button.addEventListener("click", () => {
+      wrapper.hidden = false;
+    });
+    wrapper.querySelectorAll("[data-close-modal]").forEach((closeBtn) => {
+      closeBtn.addEventListener("click", () => {
+        wrapper.hidden = true;
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-toast-btn]").forEach((button) => {
+    const toast = button.parentElement?.querySelector("[data-toast]");
+    if (!toast) return;
+    button.addEventListener("click", () => {
+      toast.hidden = false;
+      setTimeout(() => {
+        toast.hidden = true;
+      }, 1800);
+    });
+  });
+
+  document.querySelectorAll("[data-drag-list]").forEach((list) => {
+    let dragged = null;
+    list.querySelectorAll(".drag-item").forEach((item) => {
+      item.addEventListener("dragstart", () => {
+        dragged = item;
+        item.classList.add("is-dragging");
+      });
+      item.addEventListener("dragend", () => {
+        item.classList.remove("is-dragging");
+        dragged = null;
+      });
+      item.addEventListener("dragover", (event) => {
+        event.preventDefault();
+      });
+      item.addEventListener("drop", () => {
+        if (!dragged || dragged === item) return;
+        list.insertBefore(dragged, item);
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-infinite]").forEach((list) => {
+    let count = list.querySelectorAll(".list-item").length;
+    list.addEventListener("scroll", () => {
+      if (list.scrollTop + list.clientHeight < list.scrollHeight - 6) return;
+      for (let i = 0; i < 3; i += 1) {
+        count += 1;
+        const item = document.createElement("div");
+        item.className = "list-item";
+        item.textContent = `Item ${count}`;
+        list.appendChild(item);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-fake-toggle]").forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      toggle.classList.toggle("active");
     });
   });
 

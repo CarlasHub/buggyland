@@ -291,8 +291,15 @@ a:hover {
   display: none;
 }
 
-.special-section:target {
+body.show-special .special-section {
   display: block;
+}
+
+body.show-special .hero,
+body.show-special .section-header,
+body.show-special #bug-grid,
+body.show-special .page-footer {
+  display: none;
 }
 
 .special-grid {
@@ -320,6 +327,12 @@ a:hover {
 .special-card h3 {
   margin: 0;
   font-size: 14px;
+}
+
+.form-errors {
+  margin-top: 8px;
+  color: #ff7b54;
+  font-size: 12px;
 }
 
 .info-icon {
@@ -374,6 +387,26 @@ a:hover {
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--stroke);
+  cursor: pointer;
+}
+
+.fake-tabs .tab.is-active {
+  border-color: rgba(110, 231, 255, 0.4);
+  color: #b4f3ff;
+}
+
+.tab-panels {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tab-panels .panel {
+  display: none;
+}
+
+.tab-panels .panel.is-active {
+  display: block;
 }
 
 .fake-slider {
@@ -391,6 +424,145 @@ a:hover {
   height: 22px;
   border-radius: 50%;
   background: #ff7b54;
+  cursor: grab;
+}
+
+.fake-combobox {
+  position: relative;
+}
+
+.combo-trigger {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--stroke);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.combo-list {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  background: #0a0f1f;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.combo-list .combo-option {
+  padding: 8px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.combo-list .combo-option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fake-combobox.open .combo-list {
+  display: block;
+}
+
+.fake-datepicker input {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.date-cell {
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  text-align: center;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 16, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.modal {
+  width: 260px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #0f172a;
+  border: 1px solid var(--stroke);
+}
+
+.toast {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #1a2236;
+  border: 1px solid var(--stroke);
+  font-size: 12px;
+}
+
+.drag-list {
+  display: grid;
+  gap: 6px;
+}
+
+.drag-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--stroke);
+  cursor: grab;
+  font-size: 12px;
+}
+
+.drag-item.is-dragging {
+  opacity: 0.6;
+}
+
+.infinite-list {
+  max-height: 110px;
+  overflow: auto;
+  display: grid;
+  gap: 6px;
+  padding-right: 4px;
+}
+
+.list-item {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fake-toggle {
+  cursor: pointer;
+}
+
+.fake-toggle.active {
+  background: #2a6f55;
+}
+
+.fake-toggle.active::after {
+  left: 23px;
 }
 
 .page-footer {
