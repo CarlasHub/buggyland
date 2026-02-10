@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BuggyLand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="bug.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="app" data-levels="A,AA">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h2>BuggyLand</h2>
+          <span>A11Y Automation Lab</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">Collections</div>
+        <a class="nav-link active" href="index.html"><span>A</span> A + AA Bugs</a>
+        <a class="nav-link" href="page2.html"><span>AAA</span> AAA Bugs</a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">Categories</div>
+        <a class="nav-link pour-perceivable" href="#perceivable"><span>P</span> Perceivable</a>
+        <a class="nav-link pour-operable" href="#operable"><span>O</span> Operable</a>
+        <a class="nav-link pour-understandable" href="#understandable"><span>U</span> Understandable</a>
+        <a class="nav-link pour-robust" href="#robust"><span>R</span> Robust</a>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-title">Meta</div>
+        <a class="nav-link" href="#about"><span>i</span> About</a>
+        <a class="nav-link" href="#how"><span>?</span> How to Use</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div class="muted">Welcome back</div>
+          <div class="small-title">Automation coverage</div>
+        </div>
+        <div class="search">
+          <span>Search</span>
+          <input placeholder="Search criteria" />
+        </div>
+        <div class="user-chip">
+          <div class="user-avatar"></div>
+          <div>Dev Team</div>
+        </div>
+      </div>
+
+      <section class="hero" id="about">
+        <h1>BuggyLand - A11Y Automation Lab</h1>
+        <p>BuggyLand is intentionally broken to benchmark automated accessibility tooling. Every card documents a WCAG 2.2 success criterion with two realistic failures to test detection performance. The plain-text summaries make it easy for text automation tools to parse, index, and compare issues without relying on visuals.</p>
+        <div class="hero-grid">
+          <div class="hero-card">
+            <strong>Scope</strong>
+            <span>WCAG 2.2 Level A + AA</span>
+          </div>
+          <div class="hero-card">
+            <strong>Coverage</strong>
+            <span><span data-count-total>0</span> total issues</span>
+          </div>
+          <div class="hero-card">
+            <strong>Format</strong>
+            <span>Bug summary + broken UI</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header" id="how">
+        <h2>A + AA Violations</h2>
+        <div class="count-pill"><span data-count-level="A">0</span> A / <span data-count-level="AA">0</span> AA</div>
+      </div>
+
+      <div id="bug-grid" class="cards"></div>
+
+      <footer class="page-footer">by Carla Goncalves 2026</footer>
+    </main>
+
+    <script src="bugs.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
