@@ -99,7 +99,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const shortcutPanels = Array.from(document.querySelectorAll("[data-shortcut-panel]"));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "s") {
+    const key = event.key || "";
+    if (key.length === 1 && /[a-z0-9]/i.test(key)) {
       shortcutPanels.forEach((panel) => {
         panel.textContent = "Shortcut activated without a modifier key.";
       });

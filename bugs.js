@@ -11,8 +11,8 @@ const BUGS = [
   // Perceivable A + AA
   b("1.1.1", "Non-text Content", "A", "Perceivable", [
     issue(
-      "Informative hero image contains key product info but has no alt text.",
-      `<img src="https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=600&q=80">`
+      "Informative chart image has no text alternative.",
+      `<img src="informative-chart.svg">`
     ),
     issue(
       "Icon-only button has no accessible name or label.",
@@ -152,11 +152,11 @@ const BUGS = [
   b("1.4.4", "Resize Text", "AA", "Perceivable", [
     issue(
       "Fixed-height container clips text when zoomed.",
-      `<div class="clipped">Zoom this text and it will be cut off.</div>`
+      `<div class="clipped" style="font-size:24px; line-height:1.2;">Zoomed text is clipped here.</div>`
     ),
     issue(
       "Large text overlaps because the card height is locked.",
-      `<div style="height:32px; overflow:hidden;">This heading becomes clipped when zoomed.</div>`
+      `<div style="height:32px; overflow:hidden; font-size:24px; line-height:1.2;">This heading becomes clipped when zoomed.</div>`
     ),
   ]),
   b("1.4.5", "Images of Text", "AA", "Perceivable", [
@@ -234,7 +234,7 @@ const BUGS = [
   b("2.1.4", "Character Key Shortcuts", "A", "Operable", [
     issue(
       "Single-key shortcut cannot be turned off or remapped.",
-      `<div data-shortcut-panel class="status-banner">Press "s" to open hidden panel.</div>`
+      `<div data-shortcut-panel class="status-banner">Press any letter to open hidden panel.</div>`
     ),
     issue(
       "Typing a single letter triggers actions without a modifier key.",
@@ -274,11 +274,11 @@ const BUGS = [
   b("2.4.1", "Bypass Blocks", "A", "Operable", [
     issue(
       "No skip link to bypass repeated navigation.",
-      `<div>Nav: Home Reports Team Pricing Support Contact</div>`
+      `<nav aria-label="Primary"><a href="#">Home</a> <a href="#">Reports</a> <a href="#">Team</a> <a href="#">Pricing</a> <a href="#">Support</a> <a href="#">Contact</a></nav><main><h4>Dashboard</h4><p>Main content starts here.</p></main>`
     ),
     issue(
       "Long filter list appears before main content with no bypass.",
-      `<div class="status-banner">Filters: Type, Status, Owner, Date, Region, Tag</div>`
+      `<div class="status-banner">Filters: Type, Status, Owner, Date, Region, Tag, Priority, Department, Channel</div><main><p>Report results appear below the filters.</p></main>`
     ),
   ]),
   b("2.4.2", "Page Titled", "A", "Operable", [
@@ -630,11 +630,11 @@ const BUGS = [
   b("1.4.8", "Visual Presentation", "AAA", "Perceivable", [
     issue(
       "User cannot adjust line length, spacing, or alignment.",
-      `<div class="visual-presentation">Justified text in a narrow column with tight spacing.</div>`
+      `<div class="visual-presentation">Justified text in a narrow column with tight spacing and no way to change it.</div><fieldset disabled style="margin-top:8px;"><legend>Text settings</legend><label><input type="checkbox"> Allow alignment changes</label></fieldset>`
     ),
     issue(
       "Text is forced into a narrow column with no spacing controls.",
-      `<div class="visual-presentation">Narrow column with no reflow or alignment options.</div>`
+      `<div class="visual-presentation">Narrow column with fixed spacing and no controls.</div><fieldset disabled style="margin-top:8px;"><legend>Spacing</legend><label><input type="checkbox"> Increase line height</label></fieldset>`
     ),
   ]),
   b("1.4.9", "Images of Text (No Exception)", "AAA", "Perceivable", [
