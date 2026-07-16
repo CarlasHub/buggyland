@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,6 +8,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" href="bug.png" type="image/png" />
+    <script>
+      (() => {
+        try {
+          const storedTheme = localStorage.getItem("buggyland-theme");
+          const theme = storedTheme === "dark" ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.style.colorScheme = "light";
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="app" data-levels="A,AA">
@@ -45,6 +58,23 @@
     </aside>
 
     <main class="main">
+      <header class="topbar" aria-label="Page controls">
+        <div class="topbar-copy">
+          <span class="topbar-kicker">GitHub Pages build</span>
+          <h2>Google-inspired light mode</h2>
+          <p>Bright surfaces, clearer hierarchy, and a persistent theme switch.</p>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+          <span class="theme-toggle-copy">
+            <strong data-theme-label>Light mode</strong>
+            <span data-theme-hint>Switch to dark mode</span>
+          </span>
+        </button>
+      </header>
+
       <section class="hero" id="about">
         <h1>BuggyLand - A11Y Automation Lab</h1>
         <p>BuggyLand is intentionally broken to benchmark automated accessibility tooling. Every card documents a WCAG 2.2 success criterion with two realistic failures to test detection performance. The plain-text summaries make it easy for text automation tools to parse, index, and compare issues without relying on visuals.</p>

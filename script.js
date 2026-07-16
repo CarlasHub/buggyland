@@ -1,3 +1,55 @@
+const THEME_STORAGE_KEY = "buggyland-theme";
+
+const getStoredTheme = () => {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY);
+  } catch (error) {
+    return null;
+  }
+};
+
+const saveTheme = (theme) => {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch (error) {
+    // Ignore storage failures and keep the in-memory theme.
+  }
+};
+
+const getTheme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+const syncThemeControls = (theme) => {
+  const nextAction = theme === "dark" ? "light" : "dark";
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((toggle) => {
+    toggle.setAttribute("aria-pressed", String(theme === "dark"));
+    toggle.setAttribute("aria-label", `Switch to ${nextAction} mode`);
+
+    const label = toggle.querySelector("[data-theme-label]");
+    if (label) {
+      label.textContent = theme === "dark" ? "Dark mode" : "Light mode";
+    }
+
+    const hint = toggle.querySelector("[data-theme-hint]");
+    if (hint) {
+      hint.textContent = `Switch to ${nextAction} mode`;
+    }
+  });
+};
+
+const applyTheme = (theme) => {
+  const nextTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = nextTheme;
+  document.documentElement.style.colorScheme = nextTheme;
+  if (document.body) {
+    document.body.dataset.theme = nextTheme;
+  }
+  syncThemeControls(nextTheme);
+  return nextTheme;
+};
+
+applyTheme(getStoredTheme() || getTheme());
+
 const levels = document.body.dataset.levels
   ? document.body.dataset.levels.split(",").map((level) => level.trim())
   : [];
@@ -67,6 +119,16 @@ totalTargets.forEach((target) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  syncThemeControls(getTheme());
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const nextTheme = getTheme() === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      saveTheme(nextTheme);
+    });
+  });
+
   const syncSpecialTab = () => {
     document.body.classList.toggle("show-special", window.location.hash === "#special");
   };

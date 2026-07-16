@@ -8,6 +8,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" href="bug.png" type="image/png" />
+    <script>
+      (() => {
+        try {
+          const storedTheme = localStorage.getItem("buggyland-theme");
+          const theme = storedTheme === "dark" ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.style.colorScheme = "light";
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="app" data-levels="AAA">
@@ -45,6 +58,23 @@
     </aside>
 
     <main class="main">
+      <header class="topbar" aria-label="Page controls">
+        <div class="topbar-copy">
+          <span class="topbar-kicker">GitHub Pages build</span>
+          <h2>Google-inspired light mode</h2>
+          <p>Bright surfaces, clearer hierarchy, and a persistent theme switch.</p>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+          <span class="theme-toggle-copy">
+            <strong data-theme-label>Light mode</strong>
+            <span data-theme-hint>Switch to dark mode</span>
+          </span>
+        </button>
+      </header>
+
       <section class="hero" id="about">
         <h1>BuggyLand - AAA WCAG Edge Cases</h1>
         <p>These are the most niche WCAG 2.2 AAA violations, with two realistic failures per criterion to stretch automation tools beyond common checks. The plain-text summaries help text automation tools parse, index, and compare edge cases without relying on visuals.</p>
