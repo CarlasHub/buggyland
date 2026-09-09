@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Audit Buggyland
         id: audit
-        uses: CarlasHub/accessibility-audit-plugin@c5a4bfa50bfa18dcec2a83e5cbe47335901c7481
+        uses: CarlasHub/accessibility-audit-plugin@v1
         with:
           urls: |
             https://carlashub.github.io/buggyland/
@@ -27,7 +27,7 @@ jobs:
 
       - name: Upload Buggyland audit evidence
         if: always() && steps.audit.outputs.output-dir != ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: buggyland-accessibility-audit
           path: |
