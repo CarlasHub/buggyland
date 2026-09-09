@@ -23,7 +23,7 @@ This makes it easier to tune rule sets, improve configuration, and ensure human 
 
 When a tool scans this site, expect:
 
-- Two documented failure fixtures per active WCAG 2.2 success criterion, clearly exposed in the UI  
+- Two documented failure fixtures per active WCAG 2.2 success criterion, clearly exposed in the UI
 - A mix of common and edge case failures that may or may not be detected  
 - Results that can be compared across tools for coverage depth and accuracy  
 
