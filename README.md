@@ -1,6 +1,6 @@
 # BuggyLand
 
-BuggyLand is an intentionally broken accessibility lab. Each section documents WCAG 2.2 success criterion violations to benchmark automation tool performance using realistic UI patterns.
+BuggyLand is an intentionally broken accessibility lab. It covers all 86 active WCAG 2.2 success criteria with two documented failure fixtures per criterion (172 fixtures total) to benchmark automation and manual evaluation using realistic UI patterns. WCAG 2.2 removed success criterion 4.1.1, so it is intentionally excluded.
 
 ## Live Demo
 
@@ -23,7 +23,7 @@ This makes it easier to tune rule sets, improve configuration, and ensure human 
 
 When a tool scans this site, expect:
 
-- Multiple violations per WCAG criterion, clearly exposed in the UI  
+- Two documented failure fixtures per active WCAG 2.2 success criterion, clearly exposed in the UI  
 - A mix of common and edge case failures that may or may not be detected  
 - Results that can be compared across tools for coverage depth and accuracy  
 

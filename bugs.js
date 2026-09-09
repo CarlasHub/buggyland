@@ -627,6 +627,16 @@ const BUGS = [
       `<div style="color:#616779;">Muted label with insufficient contrast.</div>`
     ),
   ]),
+  b("1.4.7", "Low or No Background Audio", "AAA", "Perceivable", [
+    issue(
+      "Speech recording mixes loud background music with the voice and provides no low-background alternative.",
+      `<audio controls muted aria-label="Interview with loud background music and no speech-only alternative" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>`
+    ),
+    issue(
+      "Podcast narration competes with continuous sound effects and provides no control to remove the background audio.",
+      `<audio controls muted aria-label="Podcast with competing background audio and no isolation control" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>`
+    ),
+  ]),
   b("1.4.8", "Visual Presentation", "AAA", "Perceivable", [
     issue(
       "User cannot adjust line length, spacing, or alignment.",
