@@ -13,10 +13,15 @@ jobs:
     steps:
       - name: Audit Buggyland
         id: audit
-        uses: CarlasHub/accessibility-audit-plugin@v1
+        uses: CarlasHub/accessibility-audit-plugin@e633f4910616fb9ce1ddf4698686240662d0aa93
         with:
-          urls: https://carlashub.github.io/buggyland/
+          urls: |
+            https://carlashub.github.io/buggyland/
+            https://carlashub.github.io/buggyland/page2.html
           allowed-hosts: carlashub.github.io
+          wcag-level: AAA
+          auditor: CarlasHub GitHub Actions
+          capture-screenshots: 'true'
           fail-on: none
           comment-on-pr: 'false'
 
@@ -26,4 +31,4 @@ jobs:
         with:
           name: buggyland-accessibility-audit
           path: ${{ steps.audit.outputs.output-dir }}
-          retention-days: 14
+          retention-days: 90
