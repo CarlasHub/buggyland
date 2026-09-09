@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Audit Buggyland
         id: audit
-        uses: CarlasHub/accessibility-audit-plugin@cdb23390c3f6973d8dda04e109a72b6a60141fab
+        uses: CarlasHub/accessibility-audit-plugin@c5a4bfa50bfa18dcec2a83e5cbe47335901c7481
         with:
           urls: |
             https://carlashub.github.io/buggyland/
